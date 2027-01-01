@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <title>v-navi — Global Vegan &amp; Plant-Based Dining Guide</title>
-  <meta name="description" content="Find vegan cafés, plant-based hotel restaurants, Vaishno dhabas &amp; highway stops worldwide with chef-verified staff notes, star ratings, and live closed alerts." />
- <meta property="og:title" content="v-navi — Global Vegan &amp; Plant-Based Dining Guide" />
-  <meta property="og:description" content="Search vegan-friendly restaurants, Vaishno dhabas &amp; unmapped highway stops with Google/Apple Maps links and real dining experiences." />
+  <title>v-navi — Global Vegan &amp; Plant-Based Dining Guide</title>
+  <meta name="description" content="v-navi by V-Shudh Foods — Global Vegan &amp; Plant-Based Dining Guide. Find 100% vegan cafés, WFPB &amp; oil-free kitchens, home chefs, hotel restaurants, Vaishno dhabas &amp; unmapped highway stops worldwide." />
+  <meta property="og:title" content="v-navi — Global Vegan &amp; Plant-Based Dining Guide" />
+  <meta property="og:description" content="Ultra-light, text-only, privacy-first dining directory by V-Shudh Foods. Discover vegan cafés, home chefs, WFPB kitchens &amp; roadside dhabas with live GPS pins and Google/Apple Maps links." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vshudh.github.io/vnavi/" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -44,7 +45,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-        header {
+    header {
       background: var(--primary);
       color: #fff;
       padding: 12px 14px 10px;
@@ -96,7 +97,7 @@
       margin-top: -2px;
     }
 
-       .header-controls {
+    .header-controls {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -157,14 +158,12 @@
       border: none;
       background: transparent;
       padding: 11px 6px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       border-bottom: 3px solid transparent;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .tab-btn.active {
@@ -207,7 +206,7 @@
       gap: 10px;
     }
 
-       @media (max-width: 640px) {
+    @media (max-width: 640px) {
       #panelSearch .grid-3 {
         grid-template-columns: 1fr;
         gap: 8px;
@@ -216,23 +215,6 @@
 
       #panelSearch .grid-3 .field {
         margin-bottom: 0;
-      }
-
-      #panelSearch .btn-row:has(> #lnkCrossGoogle) {
-        display: flex;
-        flex-wrap: nowrap;
-        width: 100%;
-        gap: 6px;
-      }
-
-      #lnkCrossGoogle,
-      #lnkCrossApple {
-        flex: 1 1 auto;
-        justify-content: center;
-        padding: 7px 6px;
-        font-size: clamp(10.5px, 2.9vw, 11.5px);
-        white-space: nowrap;
-        text-align: center;
       }
     }
 
@@ -246,6 +228,13 @@
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 4px;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
     }
 
     input[type="text"],
@@ -330,12 +319,12 @@
     }
 
     .badge-cat { background: var(--primary-light); color: var(--primary); }
+    .badge-wfpb { background: #e0f2f1; color: #004d40; border: 1px solid #b2dfdb; }
     .badge-open { background: #e8f5e9; color: #1b5e20; }
     .badge-temp { background: var(--warn-bg); color: var(--warn); }
     .badge-closed { background: var(--danger-bg); color: var(--danger); }
     .badge-seasonal { background: #e3f2fd; color: #0d47a1; }
     .badge-unverified { background: #eceff1; color: #455a64; }
-    .badge-wfpb { background: #e0f2f1; color: #004d40; border: 1px solid #b2dfdb; }
 
     .closed-banner {
       background: var(--danger-bg);
@@ -494,7 +483,7 @@
 
     .hidden { display: none !important; }
 
-    /* Guide / Assistant Document Styling */
+    /* Guide Accordions */
     .guide-accordion {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -504,82 +493,32 @@
     }
 
     .guide-accordion summary {
-      list-style: none;
       cursor: pointer;
-      padding: 11px 13px;
+      padding: 10px 12px;
       font-weight: 700;
       font-size: 13.5px;
       color: var(--primary);
       background: #f9fbf8;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       user-select: none;
-    }
-
-    .guide-accordion summary::-webkit-details-marker { display: none; }
-
-    .guide-accordion summary::after {
-      content: '▸';
-      font-size: 14px;
-      color: var(--muted);
-      transition: transform 0.15s ease;
-    }
-
-    .guide-accordion[open] summary::after {
-      transform: rotate(90deg);
     }
 
     .guide-accordion[open] summary {
       border-bottom: 1px solid var(--border);
-      background: var(--primary-light);
     }
 
     .guide-body {
-      padding: 11px 13px;
+      padding: 10px 14px;
       font-size: 13px;
-      color: var(--text);
-    }
-
-    .guide-body p {
-      margin: 0 0 8px 0;
-    }
-
-    .guide-body p:last-child,
-    .guide-body ul:last-child,
-    .guide-body ol:last-child {
-      margin-bottom: 0;
+      line-height: 1.5;
     }
 
     .guide-body ul, .guide-body ol {
-      margin: 4px 0 8px 0;
-      padding-left: 19px;
+      margin: 4px 0 4px 18px;
+      padding: 0;
     }
 
     .guide-body li {
-      margin-bottom: 5px;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .quick-box {
-      background: #f9fbf8;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 12.5px;
-    }
-
-    .quick-box strong {
-      display: block;
-      color: var(--primary);
-      margin-bottom: 3px;
-      font-size: 13px;
+      margin-bottom: 6px;
     }
 
     /* Modal */
@@ -603,18 +542,16 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     }
 
-    .field-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.35;
-    }
-
     .footer-note {
       text-align: center;
       font-size: 11.5px;
       color: var(--muted);
       padding: 14px 8px 28px;
+    }
+
+    .footer-note a {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
     .footer-disclaimer {
@@ -678,9 +615,9 @@
 <header>
   <div class="header-top">
     <div class="brand">
-         <div class="brand-logo-wrap">
-     <img src="vnavi-logo.png" alt="v-navi" class="brand-logo-img" />
-   </div>
+      <div class="brand-logo-wrap">
+        <img src="vnavi-logo.png" alt="v-navi" class="brand-logo-img" />
+      </div>
       <small id="uiSubtitle">Global Vegan &amp; Plant-Based Dining Guide</small>
     </div>
     <div class="header-controls">
@@ -718,10 +655,16 @@
 </div>
 
 <main>
-  <!-- SETUP / CONNECTION CARD (Only shown if API_URL is not configured yet) -->
+  <!-- LOADING / RETRY CARD -->
+  <div id="loadingCard" class="card" style="text-align:center; padding:26px 16px;">
+    <div id="loadingText" style="font-weight:600; color:var(--primary); margin-bottom:10px;">🌿 Connecting to v-navi directory...</div>
+    <button type="button" id="btnRetryConnect" class="btn btn-primary hidden" onclick="checkConnectionAndStart()">🔄 Retry Connection</button>
+  </div>
+
+  <!-- SETUP / CONNECTION CARD (Only shown if API_URL is missing) -->
   <div id="setupCard" class="card hidden">
     <h3 class="section-title">⚙️ Connect Your Google Sheet Backend</h3>
-    <p style="margin-top:0; font-size:13px;">Paste your Google Apps Script Web App URL (ending in <code>/exec</code>) below to connect this test screen, or paste it once inside <code>index.html</code>.</p>
+    <p style="margin-top:0; font-size:13px;">Paste your Google Apps Script Web App URL (ending in <code>/exec</code>) below to connect this screen, or save it once inside <code>index.html</code>.</p>
     <div class="field">
       <label for="setupApiInput">Apps Script Web App URL</label>
       <input type="url" id="setupApiInput" placeholder="https://script.google.com/macros/s/.../exec" />
@@ -731,15 +674,15 @@
 
   <!-- PRIVATE TESTING LOCK SCREEN -->
   <div id="lockCard" class="card hidden">
-    <h3 class="section-title">🔒 Private Testing Mode</h3>
-    <p style="margin-top:0; font-size:13px;">v-navi is currently in private testing. Enter your passcode once—Telegram will remember it automatically on your iPhone, Android, and desktop.</p>
+    <h3 class="section-title">🔒 Private Beta Access</h3>
+    <p style="margin-top:0; font-size:13px;"><strong>v-navi</strong> is currently in private beta testing. Enter the one-time passcode below — your device will remember it for future visits.</p>
     <div class="field">
-      <label for="passcodeInput">Passcode</label>
-      <input type="password" id="passcodeInput" placeholder="Enter testing passcode" />
+      <label for="passcodeInput">One-Time Beta Passcode</label>
+      <input type="password" id="passcodeInput" placeholder="Enter beta passcode" onkeydown="if(event.key==='Enter'){unlockApp();}" />
     </div>
     <div class="btn-row">
-      <button type="button" class="btn btn-primary" onclick="unlockApp()">Unlock v-navi</button>
-      <button type="button" class="btn btn-outline" onclick="switchTab('guide')">📖 Read User Guide First</button>
+      <button type="button" class="btn btn-primary" onclick="unlockApp()">🔓 Unlock v-navi</button>
+      <button type="button" class="btn btn-secondary" onclick="switchTab('guide')">📖 Read User Guide First</button>
     </div>
     <div id="lockErr" class="status-msg"></div>
   </div>
@@ -753,15 +696,14 @@
         <div class="grid-3">
           <div class="field">
             <label for="searchLocation" id="lblLocation">Location / City / Area / Highway</label>
-            <input type="text" id="searchLocation" placeholder="e.g. Delhi, Gurugram, Noida, Shimla..." />
+            <input type="text" id="searchLocation" placeholder="e.g. Delhi, Gurugram, Noida, Shimla..." onkeydown="if(event.key==='Enter'){runSearch();}" />
           </div>
           <div class="field">
             <label for="searchCategory" id="lblCategory">Menu / Outlet Type</label>
-            <select id="searchCategory">
-              <option value="all">All Vegan, WFPB &amp; Plant-Based Types</option>
-              <option value="Whole-Food Plant-Based (WFPB)">🥗 Whole-Food Plant-Based (WFPB)</option>
-              <option value="Oil-Free / Zero-Oil Kitchen">💧 Oil-Free / Zero-Oil Kitchen</option>
+            <select id="searchCategory" onchange="runSearch()">
+              <option value="all">All Vegan &amp; Plant-Based Types</option>
               <option value="100% Vegan Outlet">100% Vegan Outlet</option>
+              <option value="WFPB / Oil-Free">WFPB / Oil-Free Vegan Kitchen</option>
               <option value="Vegan-Marked Menu Restaurant">Vegan-Marked Menu Restaurant</option>
               <option value="Vaishno Dhaba">Vaishno Dhaba / Pure Veg (Customizes Vegan)</option>
               <option value="Highway / Roadside Dhaba">Highway / Roadside Dhaba</option>
@@ -775,7 +717,7 @@
           </div>
           <div class="field">
             <label for="searchKeyword" id="lblKeyword">Dish, Outlet Name, or Keyword</label>
-            <input type="text" id="searchKeyword" placeholder="e.g. dhaba, oil, dal, café, burger..." />
+            <input type="text" id="searchKeyword" placeholder="e.g. dhaba, oil, dal, café, burger..." onkeydown="if(event.key==='Enter'){runSearch();}" />
           </div>
         </div>
 
@@ -845,7 +787,7 @@
             <div class="field">
               <label for="fSubmissionType">Entry Type *</label>
               <select id="fSubmissionType" required>
-                <option value="New Outlet / Experience">New Outlet (Not in VNavi Database)</option>
+                <option value="New Outlet / Experience">New Outlet (Not in v-navi Database)</option>
                 <option value="Unmapped Dhaba / Roadside Stop">Unmapped Roadside / Highway Dhaba (Not on Google Maps)</option>
                 <option value="Update / Experience for Existing Outlet">Add Experience / Update Existing Outlet</option>
               </select>
@@ -854,9 +796,7 @@
               <label for="fDietType">Your Diet / Menu Preference *</label>
               <select id="fDietType" required>
                 <option value="100% Vegan">100% Vegan (No Dairy, Ghee, Honey)</option>
-                <option value="Whole-Food Plant-Based (WFPB)">Whole-Food Plant-Based (WFPB)</option>
-                <option value="WFPB + Oil-Free">WFPB + Oil-Free (Zero Oil, Unprocessed)</option>
-                <option value="Oil-Free Vegan">Oil-Free Vegan (Zero Oil)</option>
+                <option value="WFPB / Oil-Free Vegan">Whole-Food Plant-Based (WFPB / Oil-Free)</option>
                 <option value="Pure Veg Customized Vegan">Pure Veg Customized Vegan (Oil / No Ghee)</option>
                 <option value="Jain Vegan">Jain + Vegan (No Onion, Garlic, Dairy)</option>
                 <option value="Satvic Vegan">Satvic / Minimal Spice Vegan</option>
@@ -867,15 +807,14 @@
 
           <div class="grid-2">
             <div class="field">
-              <label for="fName">Outlet / Dhaba / Restaurant Name *</label>
+              <label for="fName">Outlet / Dhaba / Home Chef / Restaurant Name *</label>
               <input type="text" id="fName" required placeholder="e.g. Sharma Vaishno Dhaba / GreenR Cafe" />
             </div>
             <div class="field">
               <label for="fCategory">Food Menu / Outlet Category *</label>
               <select id="fCategory" required>
-                <option value="Whole-Food Plant-Based (WFPB)">Whole-Food Plant-Based (WFPB)</option>
-                <option value="Oil-Free / Zero-Oil Kitchen">Oil-Free / Zero-Oil Kitchen</option>
                 <option value="100% Vegan Outlet">100% Vegan Outlet</option>
+                <option value="WFPB / Oil-Free Vegan Kitchen">WFPB / Oil-Free Vegan Kitchen</option>
                 <option value="Vegan-Marked Menu Restaurant">Vegan-Marked Menu Restaurant</option>
                 <option value="Vaishno Dhaba / Pure Veg (Customizes Vegan)">Vaishno Dhaba / Pure Veg (Customizes Vegan)</option>
                 <option value="Highway / Roadside Dhaba">Highway / Roadside Dhaba</option>
@@ -918,7 +857,7 @@
           <!-- GPS PIN + MAPS LINK -->
           <div class="card" style="background:#f9fbf8; padding:10px; margin-bottom:10px;">
             <div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">
-              <span style="font-size:12.5px; font-weight:600; color:var(--primary);">📍 Exact Location Pin (Great for Unmapped Dhabas)</span>
+              <span style="font-size:12.5px; font-weight:600; color:var(--primary);">📍 Exact Location Pin (Great for Unmapped Dhabas &amp; Home Chefs)</span>
               <button type="button" class="btn btn-secondary btn-sm" id="btnPinGps" onclick="captureFormGps()">📍 Pin My Current GPS Location</button>
             </div>
             <div class="grid-3">
@@ -954,16 +893,15 @@
           <div class="grid-3">
             <div class="field">
               <label for="fFamous">Famous For / Safe Vegan or WFPB Order</label>
-              <input type="text" id="fFamous" placeholder="e.g. Oil-free dal tadka + plain roti, steamed millet bowl" />
+              <input type="text" id="fFamous" placeholder="e.g. Yellow dal tadka in mustard oil + plain tandoori roti" />
             </div>
             <div class="field">
-              <label for="fOilFreeOption">🥗 WFPB / Oil-Free Cooking Option</label>
-              <select id="fOilFreeOption">
-                <option value="Not Specified">Not Specified</option>
-                <option value="100% Oil-Free & WFPB Menu">💧 100% Oil-Free &amp; WFPB Menu</option>
-                <option value="WFPB Menu (Minimal/Optional Oil)">🥗 WFPB Menu (Minimal/Optional Oil)</option>
-                <option value="Cooks Oil-Free on Request">✅ Cooks Oil-Free on Request</option>
-                <option value="Uses Cooking Oil (No Ghee/Butter)">🫒 Uses Cooking Oil (No Ghee/Butter)</option>
+              <label for="fOilFree">WFPB / Oil-Free Options Available?</label>
+              <select id="fOilFree">
+                <option value="Not Specified">Not Specified / Standard Vegan</option>
+                <option value="Yes - Dedicated Oil-Free / WFPB Menu">🥗 Yes — Dedicated WFPB / Oil-Free Menu</option>
+                <option value="Yes - Customizes Oil-Free on Request">✅ Yes — Customizes Oil-Free on Request</option>
+                <option value="No - Uses Vegetable/Mustard Oil">No — Uses Plant Oil</option>
               </select>
             </div>
             <div class="field">
@@ -986,7 +924,7 @@
                 <span class="pill" onclick="setTiming('Open 24 Hours')">24 Hours</span>
                 <span class="pill" onclick="setTiming('7:00 AM – 11:00 PM')">7 AM – 11 PM</span>
                 <span class="pill" onclick="setTiming('11:00 AM – 11:00 PM')">11 AM – 11 PM</span>
-                <span class="pill" onclick="setTiming('Lunch & Dinner Only')">Lunch &amp; Dinner</span>
+                <span class="pill" onclick="setTiming('Lunch &amp; Dinner Only')">Lunch &amp; Dinner</span>
               </div>
             </div>
             <div class="field">
@@ -1014,11 +952,11 @@
             <div id="voiceHelperTip" class="meta-line" style="margin-bottom:6px;">
               🎙️ <strong>Voice-to-Text Tip:</strong> Tap the microphone on your phone keyboard to dictate in any language — converts directly to text; your voice is never recorded or stored.
             </div>
-            <textarea id="fNotes" placeholder="Describe your conversation with the staff/chef, what ingredients they adjusted (e.g., cooked in mustard oil instead of ghee, skipped cream/curd), taste, cleanliness, and any tips for fellow travelers..."></textarea>
+            <textarea id="fNotes" placeholder="Describe your conversation with the staff/chef, what ingredients they adjusted (e.g., cooked in mustard oil instead of ghee, oil-free steamed/water-sautéed, skipped cream/curd), taste, cleanliness, and any tips for fellow travelers..."></textarea>
             <div class="meta-line" id="charCountInfo">0 words • 0 characters (unlimited — auto-splits cleanly if very long)</div>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block" id="btnSubmitForm">✅ Save Safely to VNavi Database</button>
+          <button type="submit" class="btn btn-primary btn-block" id="btnSubmitForm">✅ Save Safely to v-navi Database</button>
           <div id="submitStatus" class="status-msg"></div>
         </form>
       </div>
@@ -1029,7 +967,7 @@
       <div class="card">
         <h3 class="section-title" id="lblSuggestTitle">💡 Community Suggestions &amp; Ideas</h3>
         <div class="info-tip">
-          🌱 <strong>A Community-Led Effort Toward Compassionate Living:</strong> v-navi is in active development to make compassionate, plant-based, and healthy dietary choices effortless for travelers everywhere. Share your ideas below—they save directly into our Suggestions board (text-only, zero personal info or voice recordings stored).
+          🌱 <strong>A Community-Led Effort Toward Compassionate Living:</strong> <strong>v-navi</strong> (by V-Shudh Foods) is in active development to make compassionate, plant-based, and healthy dietary choices effortless for travelers everywhere. Share your ideas below — they save privately into our Suggestions board (text-only, zero personal info or voice recordings stored).
         </div>
 
         <form id="suggestForm" onsubmit="submitSuggestion(event)">
@@ -1066,7 +1004,7 @@
     </section>
   </div>
 
-  <!-- ==================== TAB 3: ASSISTANT / USER GUIDE (README) ==================== -->
+  <!-- ==================== TAB 4: ASSISTANT / USER GUIDE ==================== -->
   <section id="panelGuide" class="hidden">
     <div class="card">
       <div class="btn-row" style="justify-content:space-between; margin-bottom:10px;">
@@ -1079,117 +1017,83 @@
 
       <div id="guideTranslatable">
         <div class="info-tip">
-          <strong>Welcome to v-navi (@vnavi)!</strong> A free, text-only, community-driven dining directory designed for vegans, <strong>Whole-Food Plant-Based (WFPB)</strong> &amp; <strong>Oil-Free</strong> diners, and travelers with selective dietary preferences—covering dedicated vegan &amp; WFPB cafés, hotel restaurants, Vaishno dhabas, roadside pure-veg dhabas, and unmapped highway stops worldwide.
-        </div>
-
-        <div class="quick-grid">
-          <div class="quick-box">
-            <strong>1. 🔍 Search &amp; Verify</strong>
-            Type a city, area, or highway—or tap <em>Use My Location</em>—to view outlets in a clean table with Google &amp; Apple Maps links.
-          </div>
-          <div class="quick-box">
-            <strong>2. ➕ Add &amp; Share Notes</strong>
-            Found a great vegan spot or unmapped dhaba? Pin its GPS location, name the Go-To Person, and dictate or type your experience.
-          </div>
-          <div class="quick-box">
-            <strong>3. ⚠️ Keep It Fresh</strong>
-            If an outlet has shut down or changed its menu, tap <em>Report Closed</em> so other travelers see a red warning right at the top.
-          </div>
+          🌿 <strong>Welcome to v-navi — Global Vegan &amp; Plant-Based Dining Guide</strong> (by <strong>V-Shudh Foods</strong>). Built to uncover lesser-known vegan cafés, WFPB &amp; oil-free kitchens, home chefs, hotel restaurants, Vaishno dhabas, and unmapped roadside stops — ultra-light, text-only, and privacy-first on any phone or desktop browser.
         </div>
 
         <details class="guide-accordion" open>
-          <summary>🔍 How to Search Outlets &amp; Cross-Check Maps</summary>
+          <summary>🧭 1. Quick 3-Step Overview</summary>
           <div class="guide-body">
             <ol>
-              <li>Open the <strong>Search</strong> tab and enter any city, locality, or highway (e.g., <em>Delhi, Gurugram, Noida, Shimla, NH-44</em>)—or tap <strong>📍 Use My Location</strong> to auto-detect where you are.</li>
-              <li>Optionally filter by <strong>Menu / Outlet Type</strong>—including <strong>Whole-Food Plant-Based (WFPB)</strong>, <strong>Oil-Free / Zero-Oil Kitchen</strong>, 100% Vegan, Vaishno Dhaba, Highway Dhaba, Hotel Restaurant, Jain/Satvic, and Home Chef—or tick <strong>🥗 WFPB / Oil-Free Only</strong> for instant healthy oil-free options.</li>
-              <li>Swipe left/right across the table on your phone to see Ratings, Timings, Landmarks, Contact Numbers, <strong>Go-To Person</strong>, and Staff Notes.</li>
-              <li>Tap <strong>🗺️ Google Maps &amp; Reviews</strong> or <strong>🍎 Apple Maps</strong> on any row for directions and live public reviews—or use the top <strong>Cross-Check Google/Apple Maps</strong> buttons to explore extra listings nearby.</li>
+              <li><strong>Search &amp; Verify:</strong> Filter by city, highway, outlet category, or <strong>🥗 WFPB / Oil-Free Only</strong>, and cross-check live status on Google or Apple Maps in one tap.</li>
+              <li><strong>Add &amp; Share Notes:</strong> Discovered a great home chef or unlisted highway dhaba? Tap <strong>➕ Add</strong>, drop a live GPS pin, and record dishes, timings, and staff customization tips.</li>
+              <li><strong>Keep It Fresh:</strong> Found a café shut down or menu changed? Tap <strong>⚠️ Report / Remove</strong> so a red warning banner protects fellow travelers immediately.</li>
             </ol>
           </div>
         </details>
 
         <details class="guide-accordion">
-          <summary>⚡ Telegram Chat Shortcuts (/ Commands &amp; Instant Keywords)</summary>
+          <summary>🔍 2. Searching, GPS &amp; Cross-Checking Maps</summary>
           <div class="guide-body">
-            <p>Save time by typing directly in the <strong>v-navi</strong> chat before opening the Mini App:</p>
             <ul>
-              <li><strong>Instant Food + Location Search:</strong> Send short phrases like <code>wfpb delhi</code>, <code>oilfree gurugram</code>, <code>vegan ggn</code>, <code>vaishno shimla</code>, <code>dhaba manali</code>, or <code>bakery noida</code>. The bot replies with a 1-tap button that opens straight to those filtered results!</li>
-              <li><strong>Slash Commands:</strong> <code>/start</code> (welcome &amp; buttons) • <code>/guide</code> or <code>/manual</code> (this guide) • <code>/add</code> (jump to Add Outlet form) • <code>/suggest</code> (share ideas via text or voice-to-text) • <code>/near</code> (auto GPS search) • <code>/search</code> (popular shortcuts) • <code>/help</code> (full keyword list) • <code>/share</code> (social sharing links).</li>
-              <li><strong>Helpful Keywords:</strong> <code>wfpb</code>, <code>wholefood</code>, <code>oilfree</code>, <code>nooil</code>, <code>vegan</code>, <code>vaishno</code>, <code>dhaba</code>, <code>hotel</code>, <code>jain</code>, <code>satvic</code>, <code>bakery</code>, <code>ggn</code>, <code>gk2</code>, <code>defcol</code>, or any global city/highway.</li>
+              <li><strong>Flexible Search:</strong> Type any city, locality, or highway (e.g., <em>Gurugram</em>, <em>Shimla</em>, <em>NH-44</em>), narrow by menu type, or search dishes/oils (e.g., <em>dal</em>, <em>oil-free</em>, <em>bakery</em>).</li>
+              <li><strong>📍 Use My Location:</strong> Uses your device GPS ephemerally to identify your current city/area and generate nearby Google Maps &amp; Apple Maps cross-check buttons. Your personal location is never stored.</li>
+              <li><strong>🥗 WFPB / Oil-Free Filter:</strong> Tick the checkbox to focus on Whole-Food Plant-Based and oil-free friendly spots.</li>
             </ul>
           </div>
         </details>
 
         <details class="guide-accordion">
-          <summary>🔴 Reading Status Badges, Closed Alerts &amp; Go-To Person</summary>
+          <summary>🚦 3. Reading Closed Alerts, Ratings &amp; Go-To Person</summary>
           <div class="guide-body">
             <ul>
-              <li><strong>Red Banner at the Top:</strong> If a fellow traveler recently reported that a place is permanently closed or no longer vegan-friendly, a bold red warning appears immediately at the very top of that listing. Tick <strong>Hide Closed Outlets</strong> to filter them out.</li>
-              <li><strong>Status Badges:</strong> 🟢 <em>Operational</em> • 🟡 <em>Temp. Closed</em> • 🏔️ <em>Seasonal</em> • 🔴 <em>Permanently Closed</em> • ⚪ <em>Unverified (Call Before Going)</em>.</li>
-              <li><strong>⭐ VNavi Star Rating:</strong> Rates specifically how good the plant-based/vegan food and customization are (1 to 5 stars).</li>
-              <li><strong>👤 Go-To Person:</strong> Lists the specific chef, manager, or owner who understands dairy-free/oil-only preparation so you know exactly who to ask for.</li>
+              <li><strong>Red Closed Alerts:</strong> Any unresolved community closure or menu-change alert appears in a red banner right at the top of the listing so you never waste a trip.</li>
+              <li><strong>⭐ Community Rating &amp; Timings:</strong> Quick 1–5 star rating for plant-based food quality alongside verified open/close hours.</li>
+              <li><strong>👤 Go-To Person:</strong> Lists first name + role (e.g., <em>Chef Ramesh</em>) of kitchen staff who understand vegan or oil-free customizations (no ghee, butter, cream, or curd).</li>
             </ul>
           </div>
         </details>
 
         <details class="guide-accordion">
-          <summary>➕ Adding a Missing Outlet or Unmapped Highway Dhaba</summary>
-          <div class="guide-body">
-            <ol>
-              <li>Tap the <strong>➕ Add / Review</strong> tab (or tap <strong>✍️ Add Experience</strong> on any existing restaurant row to pre-fill its details).</li>
-              <li>Choose whether it is a <em>New Outlet</em>, an <em>Unmapped Roadside/Highway Dhaba</em> (not yet visible on Google Maps), or an <em>Experience Update</em>.</li>
-              <li><strong>For unmapped roadside stops:</strong> Tap <strong>📍 Pin My Current GPS Location</strong> while at the dhaba and enter the <strong>Nearby Landmark on Google Maps</strong> (like a petrol pump or toll plaza). VNavi automatically creates clickable Google &amp; Apple Maps links from your pin.</li>
-              <li>Fill in timings (or tap a quick preset like <em>24 Hours</em>), star rating, Go-To Person, safe vegan dishes, and your staff interaction story.</li>
-              <li>Tap <strong>✅ Save Safely to VNavi Database</strong>. Right after saving, you also get an optional button to submit the missing place to Google Maps.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="guide-accordion">
-          <summary>🎙️ Using Voice-to-Text &amp; Multilingual Translation</summary>
+          <summary>➕ 4. Adding Missing Outlets &amp; Unmapped Highway Dhabas</summary>
           <div class="guide-body">
             <ul>
-              <li><strong>Speak Instead of Typing:</strong> Above the experience box, tap <strong>🎙️ Speak to Type</strong> (when available) or simply tap the <strong>microphone icon on your phone keyboard</strong> (works on both iPhone and Android in all major languages).</li>
-              <li><strong>Zero Voice Recordings Stored:</strong> Speech converts directly into plain text inside the box—no audio file is ever recorded, uploaded, or saved.</li>
-              <li><strong>No Character Limit:</strong> Write or dictate as much detail as you want about staff conversations, ingredients, ghee/oil swaps, and kitchen hygiene.</li>
-              <li><strong>19+ Global Languages:</strong> Pick your preferred language from the top-right dropdown (🌐) and tap <strong>🌐 Translate</strong> under any dining note—or tap <strong>🌐 Translate Guide</strong> above—to read it in your language.</li>
+              <li><strong>Unmapped Spots:</strong> Even if a roadside dhaba or home chef is not on Google Maps yet, tap <strong>📍 Pin My Current GPS Location</strong> inside <strong>➕ Add</strong> and add a nearby landmark. v-navi automatically creates clickable Google Maps &amp; Apple Maps navigation links.</li>
+              <li><strong>Add Experience to Existing Listings:</strong> Tap <strong>✍️ Add Experience</strong> on any search result to pre-fill its details and contribute your own review or updated timings.</li>
+              <li><strong>Public Numbers Only:</strong> Please enter only publicly listed business or official ordering phone numbers.</li>
             </ul>
           </div>
         </details>
 
         <details class="guide-accordion">
-          <summary>⚠️ Reporting Closed or Outdated Outlets</summary>
-          <div class="guide-body">
-            <p>Help fellow travelers avoid wasted trips! If you visit an outlet and find it shut, relocated, or no longer offering vegan options:</p>
-            <ol>
-              <li>Tap <strong>⚠️ Report Closed</strong> in that outlet's row.</li>
-              <li>Pick what you observed and add a brief 1-line note (e.g., <em>"Shop closed permanently as of this week"</em>).</li>
-              <li>Tap <strong>Submit Alert</strong>—your warning becomes visible immediately at the top of that outlet on the very next search without deleting the original database record.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="guide-accordion">
-          <summary>🔒 Privacy, Lightweight Design &amp; Database Safety</summary>
+          <summary>🎙️ 5. Voice-to-Text &amp; 19+ Languages</summary>
           <div class="guide-body">
             <ul>
-              <li><strong>Text-Only &amp; Ultra-Light:</strong> Zero photo uploads or heavy media—loads fast even on weak mountain or highway mobile networks.</li>
-              <li><strong>Anonymous by Design:</strong> v-navi does <strong>not</strong> collect or store your Telegram name, username, user ID, phone number, or voice recordings in its database.</li>
-              <li><strong>Append-Only Protection:</strong> Every new submission and status report is safely appended as a brand-new log row; users can never overwrite or accidentally erase existing verified outlets.</li>
-              <li><strong>Easy Social Sharing:</strong> Tap <strong>📤 Share</strong> in the top-right corner to share your current city or diet filter directly to WhatsApp, Instagram, Telegram, or any browser.</li>
+              <li><strong>Zero Voice Stored:</strong> Use <strong>🎙️ Speak to Type</strong> (where supported) or your phone keyboard's built-in microphone to dictate long dining notes or suggestions effortlessly. Speech converts directly to plain text — no audio is ever recorded or uploaded.</li>
+              <li><strong>Multilingual Translation:</strong> Switch your preferred language in the top <strong>🌐</strong> menu, then tap <strong>🌐 Translate</strong> on any dining note or <strong>🌐 Translate Guide</strong> above.</li>
             </ul>
           </div>
         </details>
 
         <details class="guide-accordion">
-          <summary>⚖️ Disclaimer, Dietary Safety &amp; Contact Removal</summary>
+          <summary>✈️ 6. Optional Telegram Companion &amp; Privacy</summary>
           <div class="guide-body">
             <ul>
-              <li><strong>Community-Sourced Information:</strong> v-navi is a free, volunteer-run directory built from publicly available business information and community dining experiences. Menus, chefs, cooking oils, timings, and operational status can change without notice.</li>
-              <li><strong>Dietary &amp; Allergy Responsibility:</strong> Always verify ingredients, cooking fats (ghee, butter, dairy, oil), and cross-contamination directly with the restaurant or kitchen staff before ordering—especially if you have food allergies or strict dietary requirements. v-navi and its contributors cannot guarantee the accuracy of any listing or meal preparation.</li>
-              <li><strong>Business Contacts &amp; Instant Removal:</strong> Contact numbers listed are intended strictly for publicly available business, restaurant, or official ordering lines—not private personal numbers. If your name, business, or phone number appears here and you would like it edited or removed immediately, tap <strong>⚠️ Report / Remove</strong> on that listing or use the <strong>💡 Suggest</strong> tab, and it will be removed promptly.</li>
-              <li><strong>User Privacy:</strong> v-navi does not collect or store user names, Telegram IDs, photos, or voice recordings.</li>
+              <li><strong>Works Everywhere Without Telegram:</strong> Bookmark <code>https://vshudh.github.io/vnavi/</code> on Safari or Chrome (or Add to Home Screen) for instant access on any phone or computer.</li>
+              <li><strong>Optional Telegram Companion (<code>@vnavi_bot</code>):</strong> If you already use Telegram, our companion bot supports 1-tap shortcuts (<code>/start</code>, <code>/search</code>, <code>/near</code>, <code>/add</code>, <code>/suggest</code>, <code>/guide</code>, <code>/privacy</code>, <code>/developer_info</code>) and instant 2-word chat searches like <code>wfpb delhi</code> or <code>vaishno shimla</code>.</li>
+              <li><strong>Append-Only Safety:</strong> Every submission is safely appended as a brand-new log row; users can never overwrite or accidentally erase existing verified outlets.</li>
+              <li><strong>Easy Social Sharing:</strong> Tap <strong>📤 Share</strong> in the top header to share your current city or diet filter directly to WhatsApp, Instagram, Telegram, or any browser.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="guide-accordion">
+          <summary>⚖️ 7. Disclaimer, Dietary Safety &amp; Contact Removal</summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>Community-Sourced Information:</strong> v-navi is a free, community-led directory operated by <strong>V-Shudh Foods</strong> from publicly available business information and diner experiences. Menus, chefs, cooking oils, timings, and operational status can change without notice.</li>
+              <li><strong>Dietary &amp; Allergy Responsibility:</strong> Always verify ingredients, cooking fats (ghee, butter, dairy, oil), and cross-contamination directly with the restaurant or kitchen staff before ordering — especially if you have food allergies or strict dietary requirements. V-Shudh Foods and contributors cannot guarantee the accuracy of any listing or meal preparation.</li>
+              <li><strong>Business Contacts &amp; Instant Removal:</strong> Contact numbers listed are intended strictly for publicly available business, restaurant, or official ordering lines — not private personal numbers. If your name, business, or phone number appears here and you would like it edited or removed immediately, tap <strong>⚠️ Report / Remove</strong> on that listing, use the <strong>💡 Suggest</strong> tab, or email <strong>privacy@vshudh.com</strong>.</li>
+              <li><strong>User Privacy:</strong> v-navi does not collect or store user accounts, personal names, Telegram IDs, photos, or voice recordings. Read our full <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</li>
             </ul>
           </div>
         </details>
@@ -1204,16 +1108,17 @@
   </section>
 
   <div class="footer-note">
-    <div>v-navi (@vnavi) • Free Community Plant-Based Dining Guide • Text-Only &amp; Privacy-First</div>
+    <div><strong>v-navi</strong> • Global Vegan &amp; Plant-Based Dining Guide • Operated by <strong>V-Shudh Foods</strong> • Text-Only &amp; Privacy-First • <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></div>
     <details class="footer-disclaimer">
       <summary>⚖️ Disclaimer, Dietary Notice &amp; Contact Removal (Tap to read)</summary>
       <div class="footer-disclaimer-body">
-        <p><strong>Community-Sourced Directory:</strong> v-navi is a free, volunteer-run guide built from publicly available business details and traveler experiences. Menus, chefs, cooking fats, timings, and open status may change without notice.</p>
-        <p><strong>Dietary &amp; Allergy Responsibility:</strong> Always confirm ingredients, cooking oils (no ghee/butter/dairy), and cross-contamination directly with kitchen staff before ordering. v-navi and its contributors cannot guarantee meal preparation or listing accuracy.</p>
-        <p><strong>Public Business Contacts &amp; Prompt Removal:</strong> Listed phone numbers are intended strictly for publicly available business or ordering lines—not private personal mobiles. If your name, business, or contact number appears here and you would like it edited or removed immediately, please submit a private removal request below.</p>
-        <p><strong>User Privacy:</strong> v-navi does not collect or store user names, Telegram IDs, photos, or voice recordings.</p>
+        <p><strong>Community-Sourced Directory:</strong> v-navi is a free, community-led guide operated by V-Shudh Foods from publicly available business details and traveler experiences. Menus, chefs, cooking fats, timings, and open status may change without notice.</p>
+        <p><strong>Dietary &amp; Allergy Responsibility:</strong> Always confirm ingredients, cooking oils (no ghee/butter/dairy), and cross-contamination directly with kitchen staff before ordering. V-Shudh Foods and contributors cannot guarantee meal preparation or listing accuracy.</p>
+        <p><strong>Public Business Contacts &amp; Prompt Removal:</strong> Listed phone numbers are intended strictly for publicly available business or ordering lines — not private personal mobiles. If your name, business, or contact number appears here and you would like it edited or removed immediately, please submit a private removal request below or email <a href="mailto:privacy@vshudh.com">privacy@vshudh.com</a>.</p>
+        <p><strong>User Privacy:</strong> v-navi does not collect or store user accounts, personal names, Telegram IDs, photos, or voice recordings.</p>
         <div class="btn-row" style="margin-top:8px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="openRemovalRequest()">🔒 Request Contact / Listing Removal</button>
+          <a href="privacy.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔒 Full Privacy Policy</a>
           <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('guide')">📖 Open Full Guide</button>
         </div>
       </div>
@@ -1254,9 +1159,7 @@
 
 <script>
   // =====================================================================
-  // CONFIGURATION — PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
-  // (Only 1 match in this entire file! Keep the single quotes intact.)
-  // Example: let API_URL = 'https://script.google.com/macros/s/AKfy.../exec';
+  // CONFIGURATION — CONNECTED TO YOUR V-NAVI GOOGLE APPS SCRIPT BACKEND
   // =====================================================================
   let API_URL = 'https://script.google.com/macros/s/AKfycbz84D5mka1jjV9F6ljNbPipiCu3Hlucfz8rESZAsfPHKSsJIG8xKWbH38Rut5VWxaI/exec';
 
@@ -1300,66 +1203,36 @@
     if (btn) btn.classList.toggle('hidden', window.scrollY < 260);
   }, { passive: true });
 
-  // Hybrid Storage: localStorage + Telegram CloudStorage backup
-  // Survives iPhone cache clears & syncs unlock/language across iPhone, Android & Mac
-  function canUseTgCloud() {
-    try {
-      if (!tg || !tg.CloudStorage || typeof tg.CloudStorage.getItem !== 'function') return false;
-      if (typeof tg.isVersionAtLeast === 'function' && !tg.isVersionAtLeast('6.9')) return false;
-      return true;
-    } catch (e) {
-      return false;
+  // Safe Persistence Helpers (Browser localStorage + Private Telegram CloudStorage)
+  function savePref(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+    if (tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === 'function') {
+      try { tg.CloudStorage.setItem(key, String(val || '')); } catch (e) {}
     }
   }
 
-  function localGet(key) {
-    try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
-  }
-
-  function localSet(key, value) {
-    try { localStorage.setItem(key, String(value)); } catch (e) {}
-  }
-
-  function storageGet(key) {
+  function loadPrefsAsync() {
     return new Promise((resolve) => {
-      const localVal = localGet(key);
-      if (localVal) {
-        resolve(localVal);
-        return;
-      }
-      if (!canUseTgCloud()) {
-        resolve('');
-        return;
-      }
-      let settled = false;
-      const timer = setTimeout(() => {
-        if (!settled) { settled = true; resolve(''); }
-      }, 1500);
-      try {
-        tg.CloudStorage.getItem(key, (err, value) => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          if (!err && value) {
-            localSet(key, value);
-            resolve(value);
-          } else {
-            resolve('');
-          }
-        });
-      } catch (e) {
-        if (!settled) { settled = true; clearTimeout(timer); resolve(''); }
-      }
-    });
-  }
+      const localPass = (() => { try { return localStorage.getItem('vnavi_passcode') || ''; } catch (e) { return ''; } })();
+      const localLang = (() => { try { return localStorage.getItem('vnavi_lang') || ''; } catch (e) { return ''; } })();
 
-  function storageSet(key, value) {
-    localSet(key, value);
-    if (canUseTgCloud()) {
-      try {
-        tg.CloudStorage.setItem(key, String(value), () => {});
-      } catch (e) {}
-    }
+      if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItems === 'function') {
+        try {
+          tg.CloudStorage.getItems(['vnavi_passcode', 'vnavi_lang'], (err, vals) => {
+            if (!err && vals) {
+              resolve({
+                passcode: vals.vnavi_passcode || localPass || '',
+                lang: vals.vnavi_lang || localLang || 'en'
+              });
+            } else {
+              resolve({ passcode: localPass, lang: localLang || 'en' });
+            }
+          });
+          return;
+        } catch (e) {}
+      }
+      resolve({ passcode: localPass, lang: localLang || 'en' });
+    });
   }
 
   // App State
@@ -1409,33 +1282,42 @@
       subtitle: 'Guía Global de Comida Vegana y Plant-Based',
       tabSearch: '🔍 Buscar',
       tabAdd: '➕ Añadir',
+      tabSuggest: '💡 Sugerir',
       tabGuide: '📖 Guía',
       btnSearch: '🔍 Buscar',
       btnGps: '📍 Mi Ubicación',
+      oilFree: '🥗 Solo WFPB / Sin Aceite',
       hideClosed: 'Ocultar Cerrados',
       addTitle: '➕ Añadir Restaurante o Experiencia',
+      suggestTitle: '💡 Sugerencias e Ideas',
       guideTitle: '📖 v-navi — Guía Rápida'
     },
     fr: {
       subtitle: 'Guide Mondial de Restauration Végane',
       tabSearch: '🔍 Rechercher',
       tabAdd: '➕ Ajouter',
+      tabSuggest: '💡 Suggérer',
       tabGuide: '📖 Guide',
       btnSearch: '🔍 Rechercher',
       btnGps: '📍 Ma Position',
+      oilFree: '🥗 WFPB / Sans Huile',
       hideClosed: 'Masquer Fermés',
       addTitle: '➕ Ajouter un Lieu ou Partager une Expérience',
-      guideTitle: '📖 v-navi — Guide Utilisateur'
+      suggestTitle: '💡 Suggestions & Idées',
+      guideTitle: '📖 v-navi — Guide Rapide'
     },
     de: {
       subtitle: 'Weltweiter Vegan & Plant-Based Guide',
       tabSearch: '🔍 Suchen',
       tabAdd: '➕ Hinzufügen',
-      tabGuide: '📖 Hilfe',
+      tabSuggest: '💡 Ideen',
+      tabGuide: '📖 Anleitung',
       btnSearch: '🔍 Suchen',
       btnGps: '📍 Mein Standort',
+      oilFree: '🥗 Nur WFPB / Ölfrei',
       hideClosed: 'Geschlossene Ausblenden',
       addTitle: '➕ Neuen Ort oder Erfahrung Hinzufügen',
+      suggestTitle: '💡 Vorschläge & Ideen',
       guideTitle: '📖 v-navi — Kurzanleitung'
     }
   };
@@ -1451,31 +1333,26 @@
   window.addEventListener('DOMContentLoaded', async () => {
     originalGuideHtml = document.getElementById('guideTranslatable').innerHTML;
 
-    // Load saved settings from localStorage or Telegram CloudStorage
-    const [savedPasscode, savedLang, savedApi] = await Promise.all([
-      storageGet('vnavi_passcode'),
-      storageGet('vnavi_lang'),
-      isApiConfigured() ? Promise.resolve('') : storageGet('vnavi_api_url')
-    ]);
-
-    currentPasscode = savedPasscode || '';
-    currentLang = savedLang || 'en';
-    if (!isApiConfigured() && savedApi && savedApi.startsWith('https://script.google.com/')) {
-      API_URL = savedApi;
+    // Allow fallback API URL saved in browser if not hardcoded
+    if (!isApiConfigured()) {
+      try {
+        const savedApi = localStorage.getItem('vnavi_api_url');
+        if (savedApi) API_URL = savedApi;
+      } catch (e) {}
     }
 
-    // Apply language preference
+    // Load saved passcode & language from both localStorage and Telegram CloudStorage
+    const prefs = await loadPrefsAsync();
+    currentPasscode = prefs.passcode || '';
+    currentLang = prefs.lang || 'en';
+
     const langEl = document.getElementById('langSelect');
     langEl.value = currentLang;
     applyUiLanguage(currentLang);
     langEl.addEventListener('change', (e) => {
       currentLang = e.target.value;
-      storageSet('vnavi_lang', currentLang);
+      savePref('vnavi_lang', currentLang);
       applyUiLanguage(currentLang);
-      if (currentLang === 'en' && originalGuideHtml) {
-        document.getElementById('guideTranslatable').innerHTML = originalGuideHtml;
-        document.getElementById('btnTranslateGuide').textContent = '🌐 Translate Guide';
-      }
     });
 
     // Share button
@@ -1488,45 +1365,29 @@
     // Detect browser Web Speech API capability safely
     initVoiceAssistant();
 
-    // Enter-key shortcuts for mobile & desktop keyboards
-    document.getElementById('passcodeInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') unlockApp();
-    });
-    ['searchLocation', 'searchKeyword'].forEach(id => {
-      document.getElementById(id).addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); runSearch(); }
-      });
-    });
-
-    // Read deep-linked URL filters (?tab=guide|add&location=...&category=...&keyword=...&oilFree=true&near=1)
+    // Read deep-linked URL filters (?tab=...&location=...&category=...&keyword=...&oilFree=1&near=1)
     const urlParams = new URLSearchParams(window.location.search);
-    const reqTab = (urlParams.get('tab') || '').toLowerCase();
     if (urlParams.get('location')) document.getElementById('searchLocation').value = urlParams.get('location');
+    if (urlParams.get('category')) document.getElementById('searchCategory').value = urlParams.get('category');
     if (urlParams.get('keyword')) document.getElementById('searchKeyword').value = urlParams.get('keyword');
-    if (urlParams.get('oilFree') === 'true' || urlParams.get('oilFree') === '1') {
+    if (urlParams.get('oilFree') === '1' || urlParams.get('oilFree') === 'true') {
       document.getElementById('chkOilFree').checked = true;
     }
-    if (urlParams.get('category')) {
-      selectCategorySmart(urlParams.get('category'));
-    }
-    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param && !urlParams.get('location')) {
-      document.getElementById('searchLocation').value = decodeURIComponent(tg.initDataUnsafe.start_param.replace(/_/g, ' '));
-    }
 
+    const reqTab = (urlParams.get('tab') || '').toLowerCase();
     window.__vnaviRequestedTab = (reqTab === 'add' || reqTab === 'guide' || reqTab === 'suggest') ? reqTab : 'search';
-    window.__vnaviAutoNear = (urlParams.get('near') === '1' || urlParams.get('near') === 'true');
-
-    if (window.__vnaviRequestedTab === 'guide') {
-      switchTab('guide');
-    }
+    window.__vnaviAutoNear = urlParams.get('near') === '1' || urlParams.get('near') === 'true';
 
     // Boot check
     if (!isApiConfigured()) {
-      if (window.__vnaviRequestedTab !== 'guide') {
-        document.getElementById('setupCard').classList.remove('hidden');
-      }
+      document.getElementById('loadingCard').classList.add('hidden');
+      document.getElementById('setupCard').classList.remove('hidden');
+    } else if (window.__vnaviRequestedTab === 'guide') {
+      document.getElementById('loadingCard').classList.add('hidden');
+      switchTab('guide');
+      checkConnectionAndStart(true);
     } else {
-      checkConnectionAndStart();
+      checkConnectionAndStart(false);
     }
   });
 
@@ -1537,19 +1398,33 @@
       return;
     }
     API_URL = val;
-    storageSet('vnavi_api_url', val);
+    try { localStorage.setItem('vnavi_api_url', val); } catch (e) {}
     document.getElementById('setupCard').classList.add('hidden');
-    checkConnectionAndStart();
+    checkConnectionAndStart(false);
   }
 
-  async function checkConnectionAndStart() {
+  async function checkConnectionAndStart(silentGuideBoot) {
+    const loadCard = document.getElementById('loadingCard');
+    const loadTxt = document.getElementById('loadingText');
+    const retryBtn = document.getElementById('btnRetryConnect');
+
+    if (!silentGuideBoot) {
+      loadCard.classList.remove('hidden');
+      loadTxt.textContent = '🌿 Connecting to v-navi directory...';
+      retryBtn.classList.add('hidden');
+    }
+
     try {
       const res = await fetch(`${API_URL}?action=ping&passcode=${encodeURIComponent(currentPasscode)}`);
       const data = await res.json();
+      loadCard.classList.add('hidden');
+
       if (data.ok) {
         isUnlocked = true;
-        if (currentPasscode) storageSet('vnavi_passcode', currentPasscode);
-        document.getElementById('lockCard').classList.add('hidden');
+        if (currentPasscode) savePref('vnavi_passcode', currentPasscode);
+        if (silentGuideBoot && currentTab === 'guide') {
+          return;
+        }
         if (window.__vnaviRequestedTab === 'guide') {
           switchTab('guide');
         } else if (window.__vnaviRequestedTab === 'add') {
@@ -1560,23 +1435,28 @@
           switchTab('search');
         }
         if (window.__vnaviAutoNear) {
-          window.__vnaviAutoNear = false;
           detectSearchLocation();
         } else {
           runSearch();
         }
       } else if (data.error === 'LOCKED') {
         isUnlocked = false;
-        document.getElementById('appBody').classList.add('hidden');
-        if (currentTab !== 'guide') {
+        if (!silentGuideBoot) {
           document.getElementById('lockCard').classList.remove('hidden');
+          document.getElementById('appBody').classList.add('hidden');
         }
       } else {
-        showLockError('Backend error: ' + (data.error || 'Unknown error'));
+        if (!silentGuideBoot) {
+          document.getElementById('lockCard').classList.remove('hidden');
+          showLockError('Backend error: ' + (data.error || 'Unknown error'));
+        }
       }
     } catch (err) {
-      document.getElementById('setupCard').classList.remove('hidden');
-      alert('Could not connect to your Google Sheet script. Please check that the Apps Script URL is correct and deployed with Access: Anyone.');
+      if (!silentGuideBoot) {
+        loadCard.classList.remove('hidden');
+        loadTxt.textContent = '⚠️ Connection interrupted while reaching the directory. Please check your internet and tap Retry.';
+        retryBtn.classList.remove('hidden');
+      }
     }
   }
 
@@ -1584,21 +1464,21 @@
     const code = document.getElementById('passcodeInput').value.trim();
     if (!code) return;
     currentPasscode = code;
+    const errEl = document.getElementById('lockErr');
+    errEl.className = 'status-msg';
+    errEl.textContent = '';
+
     try {
       const res = await fetch(`${API_URL}?action=ping&passcode=${encodeURIComponent(currentPasscode)}`);
       const data = await res.json();
       if (data.ok) {
         isUnlocked = true;
-        storageSet('vnavi_passcode', currentPasscode);
-        document.getElementById('lockCard').classList.add('hidden');
-        document.getElementById('panelGuide').classList.add('hidden');
-        document.getElementById('appBody').classList.remove('hidden');
+        savePref('vnavi_passcode', currentPasscode);
         let nextTab = 'search';
         if (currentTab === 'add' || window.__vnaviRequestedTab === 'add') nextTab = 'add';
         else if (currentTab === 'suggest' || window.__vnaviRequestedTab === 'suggest') nextTab = 'suggest';
         switchTab(nextTab);
         if (window.__vnaviAutoNear) {
-          window.__vnaviAutoNear = false;
           detectSearchLocation();
         } else {
           runSearch();
@@ -1607,7 +1487,7 @@
         showLockError(data.message || 'Incorrect passcode.');
       }
     } catch (err) {
-      showLockError('Network error while checking passcode.');
+      showLockError('Network error while checking passcode. Please try again.');
     }
   }
 
@@ -1628,12 +1508,14 @@
     const appBody = document.getElementById('appBody');
     const lockCard = document.getElementById('lockCard');
     const setupCard = document.getElementById('setupCard');
+    const loadingCard = document.getElementById('loadingCard');
 
     if (tab === 'guide') {
       guideEl.classList.remove('hidden');
       appBody.classList.add('hidden');
       lockCard.classList.add('hidden');
       setupCard.classList.add('hidden');
+      loadingCard.classList.add('hidden');
       return;
     }
 
@@ -1655,10 +1537,15 @@
 
     setupCard.classList.add('hidden');
     lockCard.classList.add('hidden');
+    loadingCard.classList.add('hidden');
     appBody.classList.remove('hidden');
     document.getElementById('panelSearch').classList.toggle('hidden', tab !== 'search');
     document.getElementById('panelAdd').classList.toggle('hidden', tab !== 'add');
     document.getElementById('panelSuggest').classList.toggle('hidden', tab !== 'suggest');
+
+    if (tab === 'search' && currentResults.length === 0) {
+      runSearch();
+    }
   }
 
   function applyUiLanguage(lang) {
@@ -1677,87 +1564,18 @@
     document.getElementById('lblGuideTitle').textContent = t.guideTitle;
   }
 
-  async function translateGuideContent() {
-    const targetLang = document.getElementById('langSelect').value;
-    const btn = document.getElementById('btnTranslateGuide');
-    const container = document.getElementById('guideTranslatable');
-
-    if (targetLang === 'en') {
-      container.innerHTML = originalGuideHtml;
-      btn.textContent = '🌐 Translate Guide';
-      alert('Select another language from the top-right 🌐 dropdown first, then tap Translate Guide.');
-      return;
-    }
-
-    if (!isApiConfigured() || !isUnlocked) {
-      alert('Please unlock v-navi first to use live translation for the guide.');
-      return;
-    }
-
-    // Restore English source before translating to avoid chained translation drift
-    container.innerHTML = originalGuideHtml;
-    const elements = container.querySelectorAll('.info-tip, .quick-box, summary, .guide-body p, .guide-body li');
-    const sep = '\n|||VNAVI_SEG|||\n';
-    const rawList = Array.from(elements).map(el => el.innerText.trim());
-
-    btn.disabled = true;
-    btn.textContent = 'Translating...';
-
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        redirect: 'follow',
-        body: JSON.stringify({
-          passcode: currentPasscode,
-          action: 'translate',
-          text: rawList.join(sep),
-          lang: targetLang
-        })
-      });
-      const data = await res.json();
-      if (!data.ok || !data.translated) throw new Error(data.error || 'Translation failed');
-
-      const translatedParts = data.translated.split(/\|\|\|\s*VNAVI_SEG\s*\|\|\|/i);
-      if (translatedParts.length === elements.length) {
-        elements.forEach((el, i) => {
-          el.textContent = translatedParts[i].trim();
-        });
-      } else {
-        container.innerHTML = `<div class="card" style="white-space:pre-wrap; margin:0;">${escapeHtml(data.translated.replace(/\|\|\|\s*VNAVI_SEG\s*\|\|\|/gi, '\n\n'))}</div>`;
-      }
-      btn.textContent = '✅ Translated';
-    } catch (err) {
-      btn.textContent = '🌐 Retry';
-      alert('Could not translate guide: ' + err.message);
-    } finally {
-      btn.disabled = false;
-    }
-  }
-
-  function selectCategorySmart(val) {
-    const sel = document.getElementById('searchCategory');
-    if (!sel || !val) return;
-    const target = val.toLowerCase().trim();
-    const opts = Array.from(sel.options);
-    const exact = opts.find(o => o.value.toLowerCase() === target);
-    if (exact) { sel.value = exact.value; return; }
-    const partial = opts.find(o => o.value.toLowerCase().includes(target) || target.includes(o.value.toLowerCase()));
-    if (partial) sel.value = partial.value;
-  }
-
   // ==================== SEARCH & TABULAR RENDER ====================
   async function runSearch() {
     const loc = document.getElementById('searchLocation').value.trim();
     const cat = document.getElementById('searchCategory').value;
     const kw = document.getElementById('searchKeyword').value.trim();
-    const hideClosed = document.getElementById('chkHideClosed').checked;
     const oilFree = document.getElementById('chkOilFree').checked;
+    const hideClosed = document.getElementById('chkHideClosed').checked;
 
     updateCrossCheckLinks(loc, cat, kw, oilFree);
 
     const tbody = document.getElementById('resultsTbody');
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--muted);">Searching VNavi directory...</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--muted);">Searching v-navi directory...</td></tr>';
 
     try {
       const qs = new URLSearchParams({
@@ -1766,8 +1584,8 @@
         location: loc,
         category: cat,
         keyword: kw,
-        hideClosed: String(hideClosed),
-        oilFree: String(oilFree)
+        oilFree: String(oilFree),
+        hideClosed: String(hideClosed)
       });
       const res = await fetch(`${API_URL}?${qs.toString()}`);
       const data = await res.json();
@@ -1782,9 +1600,17 @@
         throw new Error(data.error || 'Search failed');
       }
 
-      currentResults = data.results || [];
+      let rows = data.results || [];
+      if (oilFree) {
+        rows = rows.filter(item => {
+          const blob = [item.category, item.famousFor, item.notes, item.oilFree, item.dietType].join(' ').toLowerCase();
+          return Boolean(item.isOilFree) || blob.includes('wfpb') || blob.includes('oil-free') || blob.includes('oil free') || blob.includes('whole-food') || blob.includes('whole food') || blob.includes('satvic');
+        });
+      }
+
+      currentResults = rows;
       document.getElementById('resultsSummary').textContent =
-        `Showing ${currentResults.length} outlet${currentResults.length === 1 ? '' : 's'} from VNavi Directory`;
+        `Showing ${currentResults.length} outlet${currentResults.length === 1 ? '' : 's'} from v-navi Directory`;
 
       renderTable(currentResults);
     } catch (err) {
@@ -1793,7 +1619,8 @@
   }
 
   function updateCrossCheckLinks(loc, cat, kw, oilFree) {
-    const parts = [oilFree ? 'whole food plant based oil free vegan' : 'vegan plant based'];
+    const parts = ['vegan plant based'];
+    if (oilFree) parts.push('WFPB oil free');
     if (cat && cat !== 'all') parts.push(cat);
     if (kw) parts.push(kw);
     if (loc) parts.push('in ' + loc);
@@ -1817,7 +1644,7 @@
       tbody.innerHTML = `
         <tr>
           <td colspan="6" style="text-align:center; padding:24px;">
-            <div style="margin-bottom:8px;">No matching outlets in your VNavi database yet.</div>
+            <div style="margin-bottom:8px;">No matching outlets in the v-navi database yet.</div>
             <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('add')">➕ Add This Outlet / Dhaba</button>
           </td>
         </tr>`;
@@ -1825,6 +1652,7 @@
     }
 
     tbody.innerHTML = rows.map((item, idx) => {
+      // Closed / Outdated warning shown prominently AT THE VERY TOP
       let warningHtml = '';
       if (item.closedWarning) {
         const w = item.closedWarning;
@@ -1837,9 +1665,13 @@
       }
 
       const statusBadge = getStatusBadge(item.status);
+      const oilBadge = (item.oilFree && String(item.oilFree).toLowerCase().startsWith('yes'))
+        ? `<span class="badge badge-wfpb">🥗 ${escapeHtml(item.oilFree)}</span>`
+        : '';
+
       const ratingHtml = item.rating
-        ? `<div style="font-weight:700; color:#b45309;">⭐ ${item.rating.toFixed(1)} / 5 ${item.ratingCount ? `<span style="font-weight:400; color:var(--muted);">(${item.ratingCount})</span>` : ''}</div>`
-        : `<div class="meta-line">No VNavi rating yet</div>`;
+        ? `<div style="font-weight:700; color:#b45309;">⭐ ${Number(item.rating).toFixed(1)} / 5 ${item.ratingCount ? `<span style="font-weight:400; color:var(--muted);">(${item.ratingCount})</span>` : ''}</div>`
+        : `<div class="meta-line">No v-navi rating yet</div>`;
 
       const timingsHtml = item.timings
         ? `<div class="meta-line">🕒 ${escapeHtml(item.timings)}</div>`
@@ -1875,10 +1707,9 @@
             <div class="outlet-name">${escapeHtml(item.name)}</div>
             <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:3px;">
               <span class="badge badge-cat">${escapeHtml(item.category || 'Outlet')}</span>
-              ${item.isWfpbOrOilFree ? '<span class="badge badge-wfpb">🥗 WFPB / Oil-Free</span>' : ''}
               ${statusBadge}
+              ${oilBadge}
             </div>
-            ${item.dietaryTags ? `<div class="meta-line" style="color:#004d40;">🌱 ${escapeHtml(item.dietaryTags)}</div>` : ''}
             ${item.lastVerified ? `<div class="meta-line">Verified: ${escapeHtml(item.lastVerified)}</div>` : ''}
           </td>
           <td>
@@ -1969,6 +1800,53 @@
     }
   }
 
+  async function translateGuideContent() {
+    const targetLang = document.getElementById('langSelect').value;
+    const box = document.getElementById('guideTranslatable');
+    const btn = document.getElementById('btnTranslateGuide');
+
+    if (targetLang === 'en') {
+      box.innerHTML = originalGuideHtml;
+      btn.textContent = '🌐 Translate Guide';
+      return;
+    }
+
+    if (!isUnlocked) {
+      alert('Please unlock v-navi with the passcode first to use live Guide translation.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Translating...';
+
+    try {
+      const plainText = box.innerText;
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify({
+          passcode: currentPasscode,
+          action: 'translate',
+          text: plainText,
+          lang: targetLang
+        })
+      });
+      const data = await res.json();
+      if (data.ok && data.translated) {
+        box.innerHTML = `<div style="white-space:pre-wrap; font-size:13px; line-height:1.55;">${escapeHtml(data.translated)}</div>`;
+        btn.textContent = '✅ Translated';
+      } else {
+        throw new Error(data.error || 'Translation unavailable');
+      }
+    } catch (err) {
+      btn.textContent = '🌐 Retry';
+      alert('Guide translation failed: ' + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   function resetSearch() {
     document.getElementById('searchLocation').value = '';
     document.getElementById('searchCategory').value = 'all';
@@ -2021,10 +1899,6 @@
     document.getElementById('fSubmissionType').value = 'Update / Experience for Existing Outlet';
     document.getElementById('fTargetOutletId').value = item.id || '';
     document.getElementById('fName').value = item.name || '';
-    const catSelect = document.getElementById('fCategory');
-    if (item.category && Array.from(catSelect.options).some(o => o.value === item.category)) {
-      catSelect.value = item.category;
-    }
     document.getElementById('fCity').value = item.city || '';
     document.getElementById('fRegion').value = item.region || '';
     document.getElementById('fCountry').value = item.country || 'India';
@@ -2045,9 +1919,9 @@
   }
 
   function setRating(val) {
-    document.getElementById('fRating').value = val;
+    document.getElementById('fRating').value = val || '';
     const labels = ['', '1 ★ — Poor / Difficult', '2 ★ — Limited Options', '3 ★ — Good / Acceptable', '4 ★ — Great Vegan Food', '5 ★ — Chef-Recommended Must Visit!'];
-    document.getElementById('ratingLabel').textContent = labels[val] || '';
+    document.getElementById('ratingLabel').textContent = labels[val] || 'Tap stars to rate the vegan food quality';
     document.querySelectorAll('#starsPicker .star-item').forEach(el => {
       el.classList.toggle('active', Number(el.dataset.val) <= val);
     });
@@ -2215,7 +2089,7 @@
       if (!data.ok) throw new Error(data.error || 'Could not save suggestion');
 
       msg.className = 'status-msg status-ok';
-      msg.innerHTML = `<strong>🌱 Thank you! Suggestion Saved (${escapeHtml(data.suggestionId)})</strong><br/>Your idea has been added to our Community Suggestions board to help grow v-navi.`;
+      msg.innerHTML = `<strong>🌱 Thank you! Suggestion Saved (${escapeHtml(data.suggestionId || 'Recorded')})</strong><br/>Your idea has been added privately to our Community Suggestions board to help grow v-navi.`;
       document.getElementById('suggestForm').reset();
       updateSuggestCharCounter();
     } catch (err) {
@@ -2245,6 +2119,7 @@
       name: document.getElementById('fName').value.trim(),
       category: document.getElementById('fCategory').value,
       dietType: document.getElementById('fDietType').value,
+      oilFree: document.getElementById('fOilFree').value,
       city: document.getElementById('fCity').value.trim(),
       region: document.getElementById('fRegion').value.trim(),
       country: document.getElementById('fCountry').value.trim(),
@@ -2259,7 +2134,6 @@
       timings: document.getElementById('fTimings').value.trim(),
       status: document.getElementById('fStatus').value,
       rating: document.getElementById('fRating').value,
-      oilFreeOption: document.getElementById('fOilFreeOption').value,
       notes: document.getElementById('fNotes').value,
       language: currentLang
     };
@@ -2278,7 +2152,7 @@
       msg.className = 'status-msg status-ok';
       msg.innerHTML = `
         <strong>✅ Saved Safely! (ID: ${escapeHtml(data.submissionId)})</strong><br/>
-        Appended to your <code>Submissions_Log</code> without altering any existing data.
+        Appended to the <code>Submissions_Log</code> review queue without altering any existing data.
         <div class="btn-row" style="margin-top:8px;">
           ${data.googleMaps ? `<a href="${escapeAttr(data.googleMaps)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">🗺️ Open Google Maps Link</a>` : ''}
           ${data.appleMaps ? `<a href="${escapeAttr(data.appleMaps)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🍎 Open Apple Maps Link</a>` : ''}
@@ -2295,7 +2169,7 @@
       msg.textContent = 'Error saving submission: ' + err.message;
     } finally {
       btn.disabled = false;
-      btn.textContent = '✅ Save Safely to VNavi Database';
+      btn.textContent = '✅ Save Safely to v-navi Database';
     }
   }
 
@@ -2404,23 +2278,21 @@
   async function shareCurrentView() {
     const loc = document.getElementById('searchLocation').value.trim();
     const cat = document.getElementById('searchCategory').value;
-    const kw = document.getElementById('searchKeyword').value.trim();
     const oilFree = document.getElementById('chkOilFree').checked;
     const baseUrl = window.location.origin + window.location.pathname;
     const params = new URLSearchParams();
     if (loc) params.set('location', loc);
     if (cat && cat !== 'all') params.set('category', cat);
-    if (kw) params.set('keyword', kw);
-    if (oilFree) params.set('oilFree', 'true');
+    if (oilFree) params.set('oilFree', '1');
 
     const shareUrl = params.toString() ? `${baseUrl}?${params.toString()}` : baseUrl;
     const shareText = loc
-      ? `Check out vegan & plant-based dining options in ${loc} on v-navi (@vnavi):`
-      : `Find vegan cafés, hotel restaurants & Vaishno dhabas on v-navi (@vnavi):`;
+      ? `Check out vegan & plant-based dining options in ${loc} on v-navi (Global Vegan & Plant-Based Dining Guide by V-Shudh Foods):`
+      : `Find vegan cafés, WFPB kitchens, home chefs, hotel restaurants & Vaishno dhabas on v-navi (Global Vegan & Plant-Based Dining Guide by V-Shudh Foods):`;
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'v-navi — Vegan Dining Guide', text: shareText, url: shareUrl });
+        await navigator.share({ title: 'v-navi — Global Vegan & Plant-Based Dining Guide', text: shareText, url: shareUrl });
         return;
       } catch (e) {}
     }
